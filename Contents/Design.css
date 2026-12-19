@@ -1,0 +1,374 @@
+
+        /* Background dot grids for Light and Dark (default) modes */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f1ea;
+            background-image: radial-gradient(#dcd6c8 1px, transparent 1px);
+            background-size: 22px 22px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        html.dark body {
+            background-color: #0b0b0c;
+            background-image: radial-gradient(#242428 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .font-serif-brand {
+            font-family: 'Instrument Serif', serif;
+        }
+        /* Keep generated QR preview crisp and well-proportioned inside card frames */
+        #qrcode img, #qrcode canvas {
+            margin: 0 auto;
+            display: block;
+            max-width: 100%;
+            width: 168px !important;
+            height: 168px !important;
+            object-fit: contain;
+            border-radius: 0.375rem;
+            transition: width 0.25s ease, height 0.25s ease;
+        }
+        /* Scale QR slightly inside 9:16 vertical story preview so it fits cleanly */
+        #card-preview.ratio-9-16 #qrcode img,
+        #card-preview.ratio-9-16 #qrcode canvas {
+            width: 148px !important;
+            height: 148px !important;
+        }
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #e5e0d5;
+            height: 5px;
+            border-radius: 999px;
+        }
+        html.dark input[type="range"] {
+            background: #27272a;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ea580c;
+            border: 2px solid #fffdf9;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        html.dark input[type="range"]::-webkit-slider-thumb {
+            border-color: #18181b;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ea580c;
+            border: 2px solid #fffdf9;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+        }
+        /* Subtle scrollbar for card theme grid */
+        .themes-scroll::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .themes-scroll::-webkit-scrollbar-thumb {
+            background: rgba(161, 161, 170, 0.35);
+            border-radius: 999px;
+        }
+        /* Card Preview Theme Styles */
+        #card-preview {
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: text;
+        }
+        /* 9:16 Vertical Story / Poster Aspect Ratio Mode */
+        #card-preview.ratio-9-16 {
+            aspect-ratio: 9 / 16;
+            width: 214px;
+            max-width: 100%;
+            justify-content: center;
+            gap: 1.15rem;
+            padding-top: 28px;
+            padding-bottom: 28px;
+        }
+        /* Inline Editable Eyebrow Text */
+        #card-eyebrow {
+            outline: none;
+            min-width: 40px;
+            max-width: 100%;
+            word-break: break-word;
+            white-space: pre-wrap;
+            border-radius: 6px;
+            transition: box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        #card-eyebrow:focus {
+            box-shadow: 0 0 0 2px #ea580c;
+        }
+        .card-none {
+            background: transparent;
+            border: none;
+            padding: 0;
+            box-shadow: none;
+        }
+        .card-classic {
+            background: #fffdf9;
+            color: #1c1917;
+            border: 1px solid #e5e0d5;
+            padding: 20px 20px 18px;
+            border-radius: 18px;
+            box-shadow: 0 14px 30px -12px rgba(0,0,0,0.22);
+        }
+        .card-funky {
+            background: linear-gradient(135deg, #facc15 0%, #fb7185 52%, #a855f7 100%);
+            color: #111827;
+            border: 3px solid #111827;
+            padding: 18px 18px 16px;
+            border-radius: 22px;
+            box-shadow: 6px 6px 0 #111827;
+            transform: rotate(-1deg);
+        }
+        /* REVAMPED: Pop (Bold neo-brutalist halftone pop-art card) */
+        .card-pop {
+            background-color: #ff2e63;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.28) 2px, transparent 2px);
+            background-size: 12px 12px;
+            color: #ffffff;
+            border: 3px solid #0f172a;
+            padding: 20px 18px 18px;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 #08d9d6, 11px 11px 0 #0f172a;
+        }
+        .card-pop #card-eyebrow {
+            background: #0f172a;
+            color: #ffde59;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.16em;
+            opacity: 1;
+            box-shadow: 2px 2px 0 #08d9d6;
+        }
+        .card-dark {
+            background: linear-gradient(160deg, #18181b 0%, #09090b 100%);
+            color: #f4f4f5;
+            border: 1px solid #3f3f46;
+            padding: 20px 20px 18px;
+            border-radius: 18px;
+            box-shadow: 0 16px 34px -10px rgba(0,0,0,0.65);
+        }
+        /* REVAMPED: Mint (Botanical glass-fresh gradient with crisp inner ring) */
+        .card-mint {
+            background: radial-gradient(circle at 15% 10%, #ffffff 0%, #d1fae5 38%, #6ee7b7 78%, #10b981 100%);
+            color: #022c22;
+            border: 2px solid #059669;
+            padding: 22px 20px 20px;
+            border-radius: 26px;
+            box-shadow: 0 16px 34px -10px rgba(16, 185, 129, 0.45), inset 0 0 0 4px rgba(255,255,255,0.55);
+        }
+        .card-mint #card-eyebrow {
+            background: rgba(255, 255, 255, 0.65);
+            color: #065f46;
+            padding: 3px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(5, 150, 105, 0.25);
+            opacity: 1;
+        }
+        /* REVAMPED: Ticket (Vintage perforated cinema stub with side notches) */
+        .card-ticket {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+            color: #78350f;
+            border: 2px solid #92400e;
+            padding: 20px 22px 18px;
+            border-radius: 14px;
+            box-shadow: 0 14px 28px -10px rgba(120, 53, 15, 0.35), inset 0 0 0 3px #fffbeb, inset 0 0 0 4.5px #b45309;
+        }
+        .card-ticket::before,
+        .card-ticket::after {
+            content: '';
+            position: absolute;
+            top: 44px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f4f1ea;
+            border: 2px solid #92400e;
+        }
+        html.dark .card-ticket::before,
+        html.dark .card-ticket::after {
+            background: #09090b;
+        }
+        .card-ticket::before { left: -9px; }
+        .card-ticket::after { right: -9px; }
+        .card-ticket #card-eyebrow {
+            width: 100%;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #b45309;
+            opacity: 1;
+            letter-spacing: 0.24em;
+        }
+        .card-sunset {
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 55%, #f43f5e 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 20px 20px 18px;
+            border-radius: 20px;
+            box-shadow: 0 16px 30px -10px rgba(244, 63, 94, 0.45);
+        }
+        .card-neon {
+            background: #07070a;
+            color: #67e8f9;
+            border: 2px solid #22d3ee;
+            padding: 20px 20px 18px;
+            border-radius: 18px;
+            box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), 0 0 42px rgba(217, 70, 239, 0.22);
+        }
+        /* REVAMPED: Comics (Action burst halftone yellow + inked frame) */
+        .card-comics {
+            background-color: #ffe600;
+            background-image: radial-gradient(#f59e0b 2px, transparent 2px);
+            background-size: 10px 10px;
+            color: #111827;
+            border: 4px solid #111827;
+            padding: 18px 18px 18px;
+            border-radius: 8px;
+            box-shadow: 8px 8px 0 #111827;
+            font-family: 'Bangers', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.08em;
+        }
+        .card-comics #card-eyebrow {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 13px;
+            padding: 3px 12px;
+            border: 2.5px solid #111827;
+            box-shadow: 3px 3px 0 #111827;
+            transform: rotate(-2deg);
+            opacity: 1;
+            margin-bottom: 12px;
+        }
+        /* REVAMPED: Film (35mm cinema strip with warm amber frame markings) */
+        .card-film {
+            background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+            color: #f59e0b;
+            border: 2px solid #3f3f46;
+            padding: 22px 26px 20px;
+            border-radius: 8px;
+            box-shadow: 0 18px 36px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(245, 158, 11, 0.18);
+        }
+        .card-film::before,
+        .card-film::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            width: 9px;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                #f4f4f5 0px,
+                #f4f4f5 9px,
+                transparent 9px,
+                transparent 18px
+            );
+            opacity: 0.85;
+            border-radius: 2px;
+        }
+        .card-film::before { left: 7px; }
+        .card-film::after { right: 7px; }
+        .card-film #card-eyebrow {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            letter-spacing: 0.28em;
+            opacity: 0.95;
+        }
+        .card-movie {
+            background: linear-gradient(180deg, #1e1b4b 0%, #09090b 100%);
+            color: #fde68a;
+            border: 1px solid rgba(253, 230, 138, 0.35);
+            padding: 22px 20px 18px;
+            border-radius: 12px;
+            box-shadow: 0 18px 36px -8px rgba(0,0,0,0.7);
+        }
+        /* REVAMPED: Noir (High-contrast detective dossier with crisp double border) */
+        .card-noir {
+            background: linear-gradient(145deg, #171717 0%, #050505 100%);
+            color: #f5f5f5;
+            border: 1px solid #a3a3a3;
+            padding: 22px 20px 20px;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.85), inset 0 0 0 4px #0a0a0a, inset 0 0 0 5px #525252;
+        }
+        .card-noir #card-eyebrow {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            letter-spacing: 0.3em;
+            color: #e5e5e5;
+            border-top: 1px solid #525252;
+            border-bottom: 1px solid #525252;
+            padding: 4px 10px;
+            width: 100%;
+            opacity: 1;
+            margin-bottom: 12px;
+        }
+        /* NEW: Palm (Inspired by retro Miami / coastal sunset neon vibes) */
+        .card-palm {
+            background: linear-gradient(160deg, #2e0854 0%, #d946ef 42%, #fb7185 72%, #fde047 100%);
+            color: #ffffff;
+            border: 2px solid #22d3ee;
+            padding: 22px 20px 18px;
+            border-radius: 20px;
+            box-shadow: 0 0 26px rgba(34, 211, 238, 0.38), 0 16px 34px -8px rgba(217, 70, 239, 0.5);
+        }
+        .card-palm #card-eyebrow {
+            font-style: italic;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            color: #fef08a;
+            text-shadow: 0 2px 10px rgba(46, 8, 84, 0.75), 0 0 8px rgba(34, 211, 238, 0.7);
+            opacity: 1;
+        }
+        /* NEW: Mirage (Inspired by vast golden desert sci-fi epics) */
+        .card-mirage {
+            background: linear-gradient(180deg, #1c1108 0%, #78350f 38%, #d97706 72%, #fcd34d 100%);
+            color: #fef3c7;
+            border: 1.5px solid #f59e0b;
+            padding: 22px 20px 20px;
+            border-radius: 12px;
+            box-shadow: 0 18px 36px -8px rgba(120, 53, 15, 0.65), inset 0 0 0 3px rgba(252, 211, 77, 0.2);
+        }
+        .card-mirage #card-eyebrow {
+            letter-spacing: 0.34em;
+            color: #fde68a;
+            border-bottom: 1px solid rgba(253, 230, 138, 0.45);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            opacity: 1;
+        }
+        /* NEW: Doom (Inspired by armored cosmic emerald & steel drama) */
+        .card-doom {
+            background: radial-gradient(circle at 50% 0%, #14532d 0%, #052e16 38%, #09090b 85%);
+            color: #86efac;
+            border: 2px solid #22c55e;
+            padding: 22px 20px 20px;
+            border-radius: 14px;
+            box-shadow: 0 0 26px rgba(34, 197, 94, 0.32), inset 0 0 0 3px rgba(161, 161, 170, 0.25);
+        }
+        .card-doom #card-eyebrow {
+            letter-spacing: 0.28em;
+            color: #bbf7d0;
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
+            opacity: 1;
+        }
+        /* Active card theme button ring */
+        .theme-btn.active {
+            border-color: #ea580c;
+            background-color: rgba(234, 88, 12, 0.14);
+            color: #ea580c;
+        }
+        html.dark .theme-btn.active {
+            border-color: #f97316;
+            background-color: rgba(249, 115, 22, 0.16);
+            color: #fb923c;
+        }

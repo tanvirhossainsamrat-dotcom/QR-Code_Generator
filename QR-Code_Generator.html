@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator — Tanvir</title>
+    <link rel="stylesheet" href="Contents/Design.css".css">
+    <!-- Tailwind CSS with class-based dark mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serifBrand: ['"Instrument Serif"', 'serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, & Bangers (for Comics) -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+   
+</head>
+<body class="min-h-screen text-[#1c1917] dark:text-zinc-100 flex flex-col">
+
+    <!-- Top Navigation Bar: Only "Tanvir" brand text + Dark/Light Mode Toggle -->
+    <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+        <a href="#" class="font-serif-brand text-[1.75rem] tracking-tight text-[#1c1917] dark:text-zinc-100 leading-none select-none hover:opacity-80 transition-opacity">
+            Tanvir
+        </a>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#fffdf9] dark:bg-zinc-900 border border-[#e5e0d5] dark:border-zinc-800 text-[#44403c] dark:text-zinc-300 hover:border-[#c2410c] dark:hover:border-orange-500/60 shadow-sm transition-all cursor-pointer"
+        >
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/><path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/><path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-zinc-700 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span id="theme-label">Light</span>
+        </button>
+    </header>
+
+    <!-- Main Centered Workspace (Compact & fitted for Desktop / Laptop) -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 pb-8 pt-1">
+        <div
+            id="main-card"
+            class="w-full max-w-[440px] bg-[#fffdf9] dark:bg-zinc-900/95 backdrop-blur border border-[#e5e0d5] dark:border-zinc-800 rounded-[22px] shadow-[0_18px_45px_-18px_rgba(28,25,23,0.18)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300"
+        >
+            <!-- Card Header -->
+            <div class="px-6 pt-5 pb-4 border-b border-[#ece7dc] dark:border-zinc-800/90 flex items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1c1917] dark:text-zinc-50 leading-tight">
+                        QR Code Generator
+                    </h1>
+                    <p class="mt-0.5 text-xs sm:text-[13px] text-[#78716c] dark:text-zinc-400">
+                        Clean, high-resolution QR codes &amp; styled cards.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Responsive Content Grid (1 col before generate, 2 compact cols on desktop after generate) -->
+            <div id="content-layout" class="p-5 sm:p-6 grid grid-cols-1 gap-5">
+
+                <!-- Left Column: Input + Generate + (Color & Card Themes shown after generate) -->
+                <div class="space-y-4">
+                    <!-- Text / URL Input Box -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="qr-text" class="block text-xs font-semibold uppercase tracking-wider text-[#57534e] dark:text-zinc-400">
+                                URL or Text
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <span class="hidden sm:inline text-[11px] text-[#a8a29e] dark:text-zinc-500">
+                                    <kbd class="px-1.5 py-0.5 rounded bg-[#ece7dc] dark:bg-zinc-800 font-mono text-[10px]">Enter</kbd> generate ·
+                                    <kbd class="px-1.5 py-0.5 rounded bg-[#ece7dc] dark:bg-zinc-800 font-mono text-[10px]">Ctrl+Space</kbd> newline
+                                </span>
+                                <button
+                                    id="newline-btn"
+                                    type="button"
+                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ece7dc] dark:bg-zinc-800 text-[#44403c] dark:text-zinc-300 hover:bg-[#ded7c8] dark:hover:bg-zinc-700 active:scale-95 transition-all cursor-pointer"
+                                    title="Insert a new line"
+                                >
+                                    ↵ New line
+                                </button>
+                            </div>
+                        </div>
+                        <textarea
+                            id="qr-text"
+                            rows="3"
+                            placeholder="https://example.com or type your message..."
+                            class="w-full px-4 py-3 text-sm bg-[#f9f7f2] dark:bg-zinc-950/70 border border-[#d6d0c4] dark:border-zinc-800 rounded-xl text-[#1c1917] dark:text-zinc-100 placeholder-[#a8a29e] dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#ea580c]/30 focus:border-[#ea580c] transition-all resize-none"
+                        ></textarea>
+                    </div>
+
+                    <!-- Inline Validation Message -->
+                    <div id="error-msg" class="hidden px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 text-xs font-medium">
+                        Please enter a URL or some text before generating.
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button
+                        id="generate-btn"
+                        type="button"
+                        class="w-full py-3 px-5 bg-[#1c1917] hover:bg-[#292524] dark:bg-zinc-100 dark:hover:bg-white active:scale-[0.99] text-[#f4f1ea] dark:text-zinc-950 font-semibold text-sm rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="5" height="5" x="3" y="3" rx="1"/>
+                            <rect width="5" height="5" x="16" y="3" rx="1"/>
+                            <rect width="5" height="5" x="3" y="16" rx="1"/>
+                            <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+                            <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+                            <path d="M12 16v.01"/>
+                            <path d="M16 12h1"/>
+                        </svg>
+                        Generate QR Code
+                    </button>
+
+                    <!-- Post-Generation Controls (Color Picker + Card Theme Selector + Resolution) -->
+                    <div id="controls-panel" class="hidden space-y-4 pt-3 border-t border-[#ece7dc] dark:border-zinc-800/90">
+
+                        <!-- Real-time QR Color Picker (ONLY visible after Generate QR Code) -->
+                        <div class="space-y-1.5">
+                            <label for="qr-color" class="block text-xs font-semibold uppercase tracking-wider text-[#57534e] dark:text-zinc-400">
+                                QR Color <span class="normal-case font-normal text-[#78716c] dark:text-zinc-500">(live)</span>
+                            </label>
+                            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#f9f7f2] dark:bg-zinc-950/70 border border-[#d6d0c4] dark:border-zinc-800 rounded-xl focus-within:ring-2 focus-within:ring-[#ea580c]/30 focus-within:border-[#ea580c] transition-all">
+                                <div class="flex items-center gap-3">
+                                    <input
+                                        type="color"
+                                        id="qr-color"
+                                        value="#111827"
+                                        class="w-8 h-8 rounded-lg border border-[#d6d0c4] dark:border-zinc-700 bg-transparent cursor-pointer p-0.5"
+                                    >
+                                    <div>
+                                        <div id="qr-color-hex" class="text-xs font-bold font-mono text-[#1c1917] dark:text-zinc-100 uppercase">#111827</div>
+                                        <div class="text-[11px] text-[#78716c] dark:text-zinc-500">Click swatch to tint</div>
+                                    </div>
+                                </div>
+                                <!-- Quick Color Swatches -->
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" data-swatch="#111827" class="swatch-btn w-5 h-5 rounded-full bg-[#111827] border border-zinc-400/50 cursor-pointer hover:scale-110 transition-transform" title="Ink Black"></button>
+                                    <button type="button" data-swatch="#ea580c" class="swatch-btn w-5 h-5 rounded-full bg-[#ea580c] border border-white/30 cursor-pointer hover:scale-110 transition-transform" title="Tangerine"></button>
+                                    <button type="button" data-swatch="#0284c7" class="swatch-btn w-5 h-5 rounded-full bg-[#0284c7] border border-white/30 cursor-pointer hover:scale-110 transition-transform" title="Sky Blue"></button>
+                                    <button type="button" data-swatch="#059669" class="swatch-btn w-5 h-5 rounded-full bg-[#059669] border border-white/30 cursor-pointer hover:scale-110 transition-transform" title="Emerald"></button>
+                                    <button type="button" data-swatch="#9333ea" class="swatch-btn w-5 h-5 rounded-full bg-[#9333ea] border border-white/30 cursor-pointer hover:scale-110 transition-transform" title="Violet"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Design Theme Selector (Live Preview) -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534e] dark:text-zinc-400">
+                                    Card Design
+                                </span>
+                                <span id="active-theme-name" class="text-[11px] font-medium text-[#ea580c] dark:text-orange-400">Classic</span>
+                            </div>
+                            <div id="theme-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 max-h-[126px] overflow-y-auto themes-scroll pr-0.5">
+                                <!-- Buttons populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Export Resolution Control -->
+                        <div class="p-3 bg-[#f9f7f2] dark:bg-zinc-950/70 border border-[#e5e0d5] dark:border-zinc-800 rounded-xl space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="qr-resolution" class="text-xs font-semibold text-[#44403c] dark:text-zinc-300">Export Size</label>
+                                <div class="flex items-center gap-1.5">
+                                    <input
+                                        type="number"
+                                        id="qr-resolution-input"
+                                        min="200"
+                                        max="4000"
+                                        step="50"
+                                        value="1000"
+                                        class="w-20 px-2 py-1 text-xs font-mono font-semibold text-right bg-white dark:bg-zinc-900 border border-[#d6d0c4] dark:border-zinc-700 rounded-lg text-[#1c1917] dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#ea580c]/30 focus:border-[#ea580c]"
+                                    >
+                                    <span class="text-xs font-medium text-[#78716c] dark:text-zinc-500">px</span>
+                                </div>
+                            </div>
+                            <input
+                                type="range"
+                                id="qr-resolution"
+                                min="200"
+                                max="4000"
+                                step="50"
+                                value="1000"
+                                class="w-full cursor-pointer"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Card Preview & Save Button (Hidden until generated) -->
+                <div id="result-container" class="hidden flex-col items-center justify-between gap-4 md:border-l md:border-[#ece7dc] dark:md:border-zinc-800/90 md:pl-5">
+
+                    <!-- Live Card Preview Stage (Relative container for hover hint + aspect ratio button) -->
+                    <div class="relative group w-full flex-1 flex items-center justify-center min-h-[265px] p-4 pb-12 rounded-2xl bg-[#f4f1ea]/80 dark:bg-zinc-950/60 border border-[#e5e0d5] dark:border-zinc-800/80 overflow-hidden">
+                        <!-- Subtle hover hint for custom text editing -->
+                        <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-2.5 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-full text-[10px] font-medium bg-zinc-900/80 dark:bg-zinc-800/90 text-zinc-100 whitespace-nowrap shadow-sm">
+                            Click card to edit text
+                        </div>
+
+                        <div id="card-preview" class="card-classic flex flex-col items-center text-center max-w-[240px] w-full" title="Click to edit custom text">
+                            <div
+                                id="card-eyebrow"
+                                contenteditable="true"
+                                spellcheck="false"
+                                class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-75 mb-2"
+                            >
+                                SCAN ME
+                            </div>
+                            <div id="qr-frame" class="bg-white p-2.5 rounded-xl shadow-sm inline-block">
+                                <div id="qrcode"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Right Aspect Ratio Toggle Button (Original / 9:16) -->
+                        <button
+                            id="ratio-toggle-btn"
+                            type="button"
+                            aria-label="Switch aspect ratio between Original and 9:16"
+                            title="Switch aspect ratio (Original / 9:16)"
+                            class="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-[#fffdf9]/95 dark:bg-zinc-900/95 border border-[#d6d0c4] dark:border-zinc-700 text-[#44403c] dark:text-zinc-200 hover:border-[#ea580c] dark:hover:border-orange-500 shadow-sm backdrop-blur-sm active:scale-95 transition-all cursor-pointer"
+                        >
+                            <svg id="ratio-icon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#ea580c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="5" width="16" height="14" rx="2"/>
+                            </svg>
+                            <span id="ratio-label">Original</span>
+                        </button>
+                    </div>
+
+                    <!-- Save as PNG Button -->
+                    <button
+                        id="download-btn"
+                        type="button"
+                        class="w-full py-3 px-5 bg-[#ea580c] hover:bg-[#c2410c] active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" x2="12" y1="15" y2="3"/>
+                        </svg>
+                        Save Card PNG (<span id="download-res-label">1000px</span>)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Hidden container used to render exact high-resolution QR exports -->
+    <div id="export-qrcode" class="hidden"></div>
+</body>
+<script src="Contents/Backend.js"></script>
+</html>

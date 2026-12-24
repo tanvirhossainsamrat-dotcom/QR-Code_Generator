@@ -143,3 +143,8 @@ This project is available for personal and educational use. Add an appropriate o
 ---
 
 **Developed by Tanvir using HTML, CSS & JavaScript.**
+
+## 👤 Author
+
+**Tanvir Hossain Samrat**  
+- GitHub: [@tanvirhossainsamrat-dotcom](https://github.com/tanvirhossainsamrat-dotcom)

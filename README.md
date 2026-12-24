@@ -142,4 +142,4 @@ This project is available for personal and educational use. Add an appropriate o
 
 ---
 
-**Developed with ❤️ using HTML, CSS & JavaScript.**
+**Developed by Tanvir using HTML, CSS & JavaScript.**
